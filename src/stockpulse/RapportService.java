@@ -1,13 +1,21 @@
 package stockpulse;
 import java.io.FileOutputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.concurrent.Future;
 
 public class RapportService {
 	
+	private final ExecutorService executor =
+	        Executors.newSingleThreadExecutor();
+	
 	public void exportRapport() {
+		
 		
 		try(FileOutputStream fos = new FileOutputStream("rapport_stock.txt")){
 			
@@ -73,6 +81,23 @@ public class RapportService {
 	        System.out.println("Erreur : " + e.getMessage());
 	        return null;
 	    }
+	}
+	
+	
+	public Future<?> exportRapportAsync() {
+
+	    return executor.submit(() -> {
+
+	        System.out.println("Generation du rapport en cours...");
+
+	        exportRapport();
+
+	        System.out.println("Generation terminee !");
+	    });
+	}
+	
+	public void fermerExecutor() {
+	    executor.shutdown();
 	}
 
 }

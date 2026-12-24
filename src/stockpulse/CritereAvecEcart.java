@@ -1,11 +1,10 @@
 package stockpulse;
 
-public class CritereAvecEcart implements CritereInventaire {
+public class CritereAvecEcart
+implements CritereInventaire<LigneInventaire> {
 
-	@Override
-	public boolean tester(LigneInventaire ligne) {
-		// TODO Auto-generated method stub
-		return ligne.getEcart() != 0;
-	}
-
+@Override
+public boolean tester(LigneInventaire ligne) {
+return ligne.getEcart() != 0;
+}
 }

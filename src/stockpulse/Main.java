@@ -1,6 +1,9 @@
 package stockpulse;
 
 import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Comparator;
@@ -32,13 +35,14 @@ public class Main {
             	inventaire.afficherEcarts();
             	
             	//instancie avec la methode class anonyme 
-            	CritereInventaire critere = new CritereInventaire() {
+            	CritereInventaire<LigneInventaire> critere =
+            	        new CritereInventaire<LigneInventaire>() {
 
             	    @Override
             	    public boolean tester(LigneInventaire ligne) {
             	        return ligne.getEcart() != 0;
             	    }
-            	};
+            	};;
             	//recupere l'ecarr negative s'il exesiste on va met true  
             	//Predicate<LigneInventaire> critereManque =
             	        //ligne -> ligne.getEcart() < 0;
@@ -48,7 +52,8 @@ public class Main {
             	
             	
             	//instancie avec la methode lambda 
-            	CritereInventaire critereManque = ligne -> ligne.getEcart() < 0;
+            	CritereInventaire<LigneInventaire> critereManque =
+            	        ligne -> ligne.getEcart() < 0;
             	
             	
                  
@@ -90,6 +95,17 @@ public class Main {
         } catch (NumberFormatException e) {
             System.out.println("Erreur : entrez des nombres entiers !");
         }
+        
+        RapportService rapportService = new RapportService();
+
+        System.out.println("Thread principal : "
+                + Thread.currentThread().getName());
+
+        Future<?> resultat = rapportService.exportRapportAsync();
+
+        System.out.println("Le programme continue...");
+
+        rapportService.fermerExecutor();
 
         clavier.close();
     }

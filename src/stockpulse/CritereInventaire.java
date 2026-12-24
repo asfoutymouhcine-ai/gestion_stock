@@ -1,7 +1,5 @@
 package stockpulse;
 
-public interface CritereInventaire {
-	
-	boolean tester(LigneInventaire ligne);
-
+public interface CritereInventaire<T> {
+    boolean tester(T element);
 }
